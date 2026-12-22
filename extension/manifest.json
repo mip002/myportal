@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "My Portal 新标签页与收藏",
+  "description": "新标签页展示自己的快捷收藏、壁纸和搜索栏。登录门户后同步，并可在本机离线查看。",
+  "version": "2.2.0",
+  "minimum_chrome_version": "123",
+  "permissions": [
+    "activeTab",
+    "contextMenus",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://portal.example.invalid/*"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icon16.png",
+      "32": "icon32.png"
+    },
+    "default_title": "收藏到 My Portal",
+    "default_popup": "popup.html"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src https://portal.example.invalid; img-src 'self' data: blob:; base-uri 'none'; frame-ancestors 'none'"
+  },
+  "short_name": "My Portal",
+  "chrome_url_overrides": {
+    "newtab": "start/index.html"
+  }
+}

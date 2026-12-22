@@ -1,0 +1,62 @@
+#bookmark-editor {
+  width: min(100%, 448px);
+  padding-top: 0;
+  padding-bottom: 0;
+  scroll-padding-block: 76px 100px;
+}
+#bookmark-editor header, #bookmark-editor footer {
+  position: sticky;
+  background: white;
+  z-index: 1;
+}
+#bookmark-editor header, #bookmark-editor .editor-label,
+#bookmark-editor .editor-choice, #bookmark-new-category, #bookmark-editor .editor-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+#bookmark-editor header { top: 0; padding: 12px 0 8px; border-bottom: 1px solid var(--line) }
+#bookmark-editor header button { color: var(--muted); margin-right: -8px }
+#bookmark-editor fieldset { margin: 10px 0 16px }
+#bookmark-editor .editor-label { min-height: 36px; margin-top: 8px }
+#bookmark-editor label { margin: 0; font-weight: 500 }
+#bookmark-editor label.editor-lock {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 400;
+  gap: 6px;
+  min-height: 36px;
+  cursor: pointer;
+}
+#bookmark-editor input[type=checkbox] { width: 16px; height: 16px; margin: 0; accent-color: var(--accent) }
+#bookmark-editor :is(input:not([type=checkbox]), textarea, select) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #bccbc6;
+  border-radius: 9px;
+  padding: 9px 12px;
+  min-height: 44px;
+  color: var(--ink);
+  font: inherit;
+  background: white;
+}
+#bookmark-editor input[readonly] { background: #f3f6f4; color: var(--muted) }
+#bookmark-editor textarea { resize: vertical; max-height: 36dvh }
+#bookmark-editor ::placeholder { color: #62726d }
+#bookmark-editor button:not(.primary) { white-space: nowrap; flex: none }
+#bookmark-editor .editor-secondary, #bookmark-editor .editor-actions button:not(.primary) {
+  color: var(--accent);
+  background: #f3f6f4;
+}
+#bookmark-editor .editor-secondary:hover, #bookmark-editor .editor-actions button:not(.primary):hover { background: #e3eee9 }
+#bookmark-new-category { margin-top: 8px }
+#bookmark-editor footer {
+  bottom: 0;
+  padding: 12px 0 max(16px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+}
+#bookmark-editor footer .primary { margin: 0 }
+#bookmark-editor p[role=alert] { color: #94291c; margin-top: 0 }
+#bookmark-editor p:empty { display: none }

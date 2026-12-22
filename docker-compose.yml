@@ -1,0 +1,108 @@
+x-locked: &locked
+  restart: unless-stopped
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+  read_only: true
+  tmpfs: ["/tmp:rw,nosuid,nodev,noexec,size=32m,mode=1777"]
+  networks: [private]
+  logging:
+    options:
+      max-size: "5m"
+      max-file: "2"
+services:
+  proxy:
+    image: caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+    networks: [private, edge]
+    env_file: ./runtime/portal.env
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./deploy/portal.caddy:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      auth:
+        condition: service_healthy
+      access:
+        condition: service_healthy
+      maintenance:
+        condition: service_healthy
+  auth:
+    <<: *locked
+    image: authelia/authelia:4.39.28@sha256:bd97cff4fcbf715b5ff1f9ae286afbe6033afce385302520b0368122d43a6f54
+    user: '10002:10002'
+    volumes:
+      - ./runtime/auth:/config
+      - ./runtime/identities:/identities:ro
+      - ./runtime/healthcheck.env:/app/.healthcheck.env
+    environment:
+      TZ: UTC
+      X_AUTHELIA_CONFIG: /config/configuration.yml
+    mem_limit: 384m
+  access:
+    <<: *locked
+    build: ./access
+    env_file: ./runtime/portal.env
+    user: '10002:10002'
+    volumes:
+      - ./runtime/identities:/identities
+      - ./runtime/dot-admin.sha256:/run/dot-admin.sha256:ro
+    mem_limit: 240m
+  maintenance:
+    <<: *locked
+    image: ${COMPOSE_PROJECT_NAME}-maintenance:local
+    build: ./maintenance
+    env_file: ./runtime/portal.env
+    user: '10001:10001'
+    volumes:
+      - ./runtime/data:/data
+      - ./runtime/tokens.json:/run/tokens.json:ro
+      - ./deploy/import_shortcuts.py:/service/import_shortcuts.py:ro
+      - ./runtime/dot-admin.sha256:/run/dot-admin.sha256:ro
+    mem_limit: 320m
+  events:
+    <<: *locked
+    image: ${COMPOSE_PROJECT_NAME}-maintenance:local
+    pull_policy: never
+    env_file: ./runtime/portal.env
+    environment:
+      PORTAL_EVENTS_WORKER: "1"
+    user: '10001:10001'
+    command: ["gunicorn", "--bind", "0.0.0.0:8080", "--workers", "1", "--threads", "4", "--timeout", "30", "events:app"]
+    depends_on:
+      maintenance:
+        condition: service_healthy
+    networks: [private, outbound]
+    volumes:
+      - ./runtime/data:/data
+      - ./runtime/dot-admin.sha256:/run/dot-admin.sha256:ro
+    mem_limit: 180m
+  fetcher:
+    <<: *locked
+    image: ${COMPOSE_PROJECT_NAME}-maintenance:local
+    pull_policy: never
+    env_file: ./runtime/portal.env
+    command: ["python", "-u", "worker.py"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sqlite3; sqlite3.connect('file:/data/onenav.db3?mode=ro', uri=True).execute('SELECT id FROM portal_meta LIMIT 1')"]
+      interval: 15s
+      timeout: 4s
+      start_period: 10s
+      retries: 3
+    user: '10001:10001'
+    depends_on:
+      maintenance:
+        condition: service_healthy
+    networks: [outbound]
+    volumes:
+      - ./runtime/data:/data
+    mem_limit: 196m
+networks:
+  private:
+    internal: true
+  outbound: {}
+  edge: {}
+volumes:
+  caddy_data: {}
+  caddy_config: {}

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f8f7">
+  <meta name="referrer" content="no-referrer">
+  <title>My Portal</title>
+  <link rel="stylesheet" href="/shared/app.css">
+  <script defer src="/shared/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header>
+    <nav class="wrap" aria-label="门户">
+      <a class="brand" id="brand" href="/shared/">
+        <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 24V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v18l-9-5-9 5Z"/><path d="M10 10h8"/></svg>
+        My Portal
+      </a>
+      <a href="/" id="home" hidden>导航</a>
+      <a href="/shared/" id="switch" hidden>我的工具</a>
+      <a href="/logout">退出</a>
+    </nav>
+  </header>
+  <main class="wrap" id="main">
+    <div class="heading">
+      <div><h1 id="heading">My Portal</h1><p id="intro"></p></div>
+      <button id="add" class="primary" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>新建账号
+      </button>
+    </div>
+    <p id="status" role="status">正在读取…</p>
+    <p id="error" role="alert" hidden><span></span><a href="">重新加载</a></p>
+    <div id="controls" hidden>
+      <span id="count" role="status"></span>
+      <input type="search" id="query" aria-label="搜索用户名或显示名" placeholder="搜索用户名或显示名" autocomplete="off">
+    </div>
+    <div id="content"></div>
+  </main>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form autocomplete="off">
+      <div class="dialog-head"><h2 id="editor-title">新建账号</h2><button data-cancel type="button">取消</button></div>
+      <div id="identity">
+        <label for="username">用户名</label>
+        <input id="username" required minlength="3" maxlength="32" pattern="[a-z][a-z0-9_\-]{2,31}" aria-describedby="username-hint" autocapitalize="none" spellcheck="false">
+        <p id="username-hint">3–32 个字符，以小写字母开头，可用小写字母、数字、下划线和短横线。</p>
+        <label for="display-name">显示名</label>
+        <input id="display-name" required maxlength="40" placeholder="便于识别好友的名字">
+      </div>
+      <div id="account" hidden>
+        <p id="person"></p>
+        <label><input type="checkbox" id="enabled">启用账号</label>
+        <p>停用后将无法使用已授权的工具。</p>
+      </div>
+      <fieldset>
+        <legend>授权工具</legend>
+        <p>只允许使用勾选的工具。可以先创建账号，以后再授权。</p>
+        <div id="choices"></div>
+      </fieldset>
+      <p role="alert"></p>
+      <button class="primary" id="save">创建账号</button>
+    </form>
+  </dialog>
+  <dialog id="reset" aria-labelledby="reset-title">
+    <form>
+      <div class="dialog-head"><h2 id="reset-title">重置密码</h2><button type="button" data-cancel autofocus>取消</button></div>
+      <p id="reset-message"></p><p role="alert"></p>
+      <button class="primary">确认重置密码</button>
+    </form>
+  </dialog>
+  <dialog id="credentials" aria-labelledby="credentials-title">
+    <h2 id="credentials-title">登录资料</h2>
+    <p>密码只显示这一次。请妥善保存，私下交给对应好友，勿公开分享。</p>
+    <label for="details">好友登录资料</label>
+    <textarea id="details" readonly rows="5" wrap="soft" spellcheck="false" autocomplete="off"></textarea>
+    <p id="copy-state" role="status"></p>
+    <div class="actions">
+      <button type="button" id="copy" class="primary" autofocus>复制登录资料</button>
+      <button type="button" id="saved">关闭并清空</button>
+    </div>
+  </dialog>
+</body>
+</html>

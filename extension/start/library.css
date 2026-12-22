@@ -1,0 +1,71 @@
+#library {
+  width: min(100%, 606px); padding: 0; overflow: hidden;
+  box-shadow: -16px 0 42px #142e3721;
+}
+#library[open] { display: flex; flex-direction: column }
+#library::backdrop { background: #13253345 }
+#library header { padding: 18px 24px 0; border-bottom: 1px solid var(--line) }
+#library h2 { margin-right: auto }
+#library-close, #library-refresh { width: 42px; padding: 0 }
+#library-close { margin-right: -8px }
+#library nav { display: flex; gap: 24px; border-bottom: 1px solid var(--line); margin: 6px 0 16px }
+#library nav button { color: var(--muted); border-radius: 0; border-bottom: 2px solid transparent; padding: 0 3px }
+#library nav button[aria-pressed=true] { border-color: var(--accent); color: var(--accent); font-weight: 600 }
+#library input, #library select, .lib-find {
+  border: 1px solid #cbd8d2; border-radius: 10px; padding: 0 10px;
+  height: 42px; font: inherit; font-size: 15px; color: var(--ink); background: white; min-width: 0;
+}
+.lib-find, .lib-controls, #library-create { display: flex; align-items: center; gap: 9px; margin-bottom: 12px }
+#library .lib-find input { outline: none; flex: 1; padding: 0; height: 38px; border: 0 }
+#library .lib-find:focus-within { outline: 2px solid var(--accent); outline-offset: 1px }
+#library .lib-find svg { color: var(--muted); width: 18px }
+#library .lib-action { background: var(--accent); color: white; gap: 4px; padding: 8px 14px; white-space: nowrap }
+#library .lib-action:hover { background: #005442 }
+#library .lib-action svg { width: 18px }
+.lib-controls select, #library-create input { flex: 1 }
+#library-note:empty, #library-error:empty { display: none }
+#library-note { color: var(--accent); margin: 8px 0 12px }
+#library-note[data-error=true], #library-error, #library .lib-remove { color: #a53627 }
+#library-items { min-height: 0; padding: 0 24px max(24px, env(safe-area-inset-bottom)); overflow: auto; overscroll-behavior: contain; scrollbar-gutter: stable }
+.lib-entry, .lib-folder, .lib-event { padding: 12px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere }
+.lib-entry { display: flex; align-items: center; gap: 12px }
+.lib-entry a { flex: 1; min-width: 0 }
+.lib-entry strong, .lib-entry small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.lib-entry small, #library summary small, .lib-event small { color: var(--muted); font-size: 14px; margin-top: 3px }
+.lib-entry a:hover strong { color: var(--accent); text-decoration: underline; text-underline-offset: 3px }
+.lib-entry img, .lib-icon { width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0; object-fit: contain }
+.lib-icon { display: grid; place-items: center; color: var(--accent); background: #e9f2ed; font-weight: 600 }
+#library-items button { color: var(--accent); font-weight: 500; padding-inline: 10px }
+#library-items .lib-action { color: white }
+#library-items .lib-remove { color: #a53627 }
+#library-items strong { font-weight: 600 }
+#library summary { cursor: pointer; padding: 10px 0; min-height: 44px }
+#library summary small { margin-left: 14px }
+#library summary::marker { color: var(--accent) }
+.lib-folder form, .lib-merge { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; margin-block: 4px 14px }
+.lib-folder label { flex: 1 1 120px; flex-direction: column; align-items: stretch; gap: 4px; min-width: 0; margin: 0; color: var(--muted) }
+.lib-folder input, .lib-folder select { width: 100% }
+.lib-merge select { flex: 1 }
+.lib-event time, .lib-event small { display: block; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums }
+.lib-event p { white-space: pre-wrap; margin: 3px 0 }
+.lib-event del { color: #80594e }
+.lib-event ins { color: var(--accent); text-decoration: none }
+#library-confirm { width: min(400px, calc(100% - 30px)); height: auto; max-height: 92dvh; border-radius: 18px; margin: auto; padding: 24px }
+#library-confirm::backdrop { background: #10241b4a }
+#library-confirm .row { justify-content: flex-end; margin-top: 16px }
+@media(max-width:480px) {
+  #library header { padding: 10px 14px 0 }
+  #library-items { padding-inline: 14px }
+  #library nav { margin-block: 4px 12px }
+  #library .lib-controls { gap: 6px }
+  #library select { font-size: 14px; padding-left: 5px; padding-right: 0 }
+  #library .lib-action { padding-inline: 9px; font-size: 14px }
+  #library-add svg { display: none }
+  .lib-entry { gap: 8px }
+  #library-items button { padding-inline: 6px }
+  #library input { font-size: 16px }
+}
+@media(max-height:480px) {
+  #library[open] { display: block; overflow-y: auto }
+  #library-items { overflow: visible }
+}

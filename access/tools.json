@@ -1,0 +1,8 @@
+[
+  {
+    "id": "example",
+    "name": "访问测试",
+    "description": "打开此页，确认当前账号已获得访问权限。",
+    "path": "/apps/example/"
+  }
+]

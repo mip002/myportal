@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f7f9f8">
+  <meta name="referrer" content="no-referrer">
+  <title>浏览器扩展 · My Portal</title>
+  <link rel="stylesheet" href="install.css">
+  <script defer src="install.js"></script>
+</head>
+<body>
+<header>
+  <nav aria-label="门户">
+    <a href="/" class="brand">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 24V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v18l-9-5-9 5Z"/><path d="M10 10h8"/></svg>
+      My Portal
+    </a>
+    <a href="/?library=1">整理书签</a>
+    <a href="/">返回首页</a>
+  </nav>
+</header>
+<main>
+  <section class="intro">
+    <div>
+      <h1>新标签页与收藏</h1>
+      <p>在另一台电脑上打开你熟悉的首页。登录同一个门户账号，收藏、排序、搜索引擎和壁纸就会同步。</p>
+      <div class="actions">
+        <a href="download.zip" download class="primary">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>
+          下载扩展包
+        </a>
+        <button data-copy="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg>
+          <span>复制安装页链接</span>
+        </button>
+      </div>
+      <p class="meta">v@VERSION@　·　ZIP　·　@SIZE@　·　Edge / Chrome 电脑版</p>
+    </div>
+    <div class="preview" aria-hidden="true">
+      <div class="browser">
+        <div class="frame"><i></i><i></i><i></i></div>
+        <div class="desk">
+          <div class="sidebar"><i></i><i></i><i></i><i></i></div>
+          <div class="mini">
+            <div class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></div>
+            <div class="grid">
+              <svg viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11v5q6 5 12 0v-5"/></svg>
+              <svg viewBox="0 0 24 24"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M4 4h16v16l-8-5-8 5Z"/></svg>
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4Z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M3 20V11M12 20V4M21 20v-6" stroke-width="4"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 5l9 8 9-8"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7Z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="setup">
+    <div class="heading">
+      <h2>安装到浏览器</h2>
+      <div class="switch" role="group" aria-label="选择浏览器">
+        <button data-choice="edge" aria-pressed="true">Edge</button>
+        <button data-choice="chrome" aria-pressed="false">Chrome</button>
+      </div>
+    </div>
+    <ol>
+      <li>
+        <h3>解压到固定文件夹</h3>
+        <p>将 ZIP 全部解压，找到包含 <code>manifest.json</code> 的文件夹。安装后请保留这个文件夹。</p>
+      </li>
+      <li>
+        <h3>打开扩展管理页</h3>
+        <p>复制下面的地址，粘贴到浏览器地址栏并回车。停用原来的新标签页扩展，保留它的数据。</p>
+        <div class="address">
+          <code id="address">edge://extensions</code>
+          <button data-copy="address"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 4H6q-3 0-3 3v9"/></svg><span>复制</span></button>
+        </div>
+      </li>
+      <li>
+        <h3>加载解压后的扩展</h3>
+        <p id="load">开启「开发人员模式」，点击「加载解压缩的扩展」，选择第一步的文件夹。</p>
+      </li>
+      <li>
+        <h3>打开新标签页</h3>
+        <p>按 <kbd>Ctrl</kbd> + <kbd>T</kbd>，Mac 使用 <kbd>⌘</kbd> + <kbd>T</kbd>。如有提示，选择「保留更改」。登录 <a href="/">My Portal</a> 后再打开一个新标签页，无需填写令牌。</p>
+        <p id="startup">想让启动页和主页也打开门户，可在 Edge 设置的「启动、主页和新建标签页」中将两项都设为「新标签页」。</p>
+      </li>
+    </ol>
+    <aside>手机或共享电脑上可直接使用<a href="/">网页版</a>。不安装扩展也能同步收藏，使用后请退出账号。</aside>
+  </section>
+  <section id="guide">
+    <div class="heading">
+      <h2>使用说明</h2>
+      <a href="README.md" download>下载完整说明 ↓</a>
+    </div>
+    <details><summary>搜索、排序与壁纸</summary>
+      <p>左侧选择分类。搜索框可匹配本地书签、打开网址或搜索网页。点搜索引擎名称可切换 Google、必应或百度。右键快捷方式可以编辑、复制网址、置顶或取消置顶。拖动首页图标可调整顺序。</p>
+      <p>左下角「设置」里可选择预设壁纸或上传 JPG、PNG、WebP 静态图片，调整模糊和遮罩后点「保存外观」。自定义图片会压缩为 WebP 并去掉原始文件元数据。移除图片后也要保存。</p>
+    </details>
+    <details><summary>收藏网页、链接和备注</summary>
+      <p>打开网页，点击扩展图标，可填写备注，再选「收藏到待整理」。也可以右键页面空白处或目标链接，选「收藏此页到 My Portal」或「收藏链接到 My Portal」。绿色 ✓ 表示请求成功，红色 ! 表示失败。</p>
+      <p>右键首页图标，选「编辑书签」就能原地修改。点左栏的<a href="/?library=1">整理</a>可筛选书签、调整分类或撤回修改。手动改过的标题、描述和分类默认锁定，需要时可自行解锁。</p>
+    </details>
+    <details><summary>跨设备同步与离线缓存</summary>
+      <p>同一账号共享收藏、分类、首页顺序、搜索引擎和壁纸。页面打开、重新显示、恢复网络以及前台每分钟会检查更新。每台需要接管新标签页的电脑都要单独安装一次扩展。</p>
+      <p>默认可在当前浏览器配置内离线查看最近 7 天内同步的收藏和壁纸。外部网站仍可能需要联网。其他人使用同一配置也可能看到缓存，换人前请联网退出。可在「设置」里清除并关闭本机缓存。</p>
+    </details>
+    <details><summary>权限与账号安全</summary>
+      <p>安装包中没有账号、密码、令牌或私人书签。扩展只向你的门户同步。主动收藏时会提交网址、可用的网页标题和选填备注，右键收藏链接只提交目标网址。网址包含查询参数和片段，请避开带有一次性票据的链接。扩展不读取浏览器自带收藏夹。</p>
+      <p>独立收藏令牌是可选项，只能新增收藏，保存在当前浏览器中。即使退出账号，已配置的令牌仍可提交新收藏。可在扩展面板「高级设置」移除本机副本，泄露时还要在服务器上更换。</p>
+    </details>
+    <details><summary>升级版本、恢复旧首页与校验文件</summary>
+      <p>升级时把新包解压到原扩展文件夹，再到扩展管理页点「重新加载」。要恢复原来的新标签页，停用 My Portal 并重新启用旧扩展。服务器上的收藏和设置会保留。</p>
+      <p>当前版本 v@VERSION@ 的 ZIP 文件可用以下 SHA-256 校验。</p>
+      <code class="hash">@SHA256@</code>
+    </details>
+  </section>
+  <p id="fallback" role="status" hidden></p>
+</main>
+</body>
+</html>

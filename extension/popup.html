@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>收藏到 My Portal</title>
+  <link rel="stylesheet" href="popup.css">
+  <script defer src="popup.js"></script>
+</head>
+<body>
+  <header>
+    <h1>收藏网页</h1>
+    <a href="start/index.html?library=1" target="_blank" rel="noopener noreferrer">整理书签</a>
+  </header>
+  <form id="capture">
+    <div id="title"></div>
+    <div id="url"></div>
+    <label for="note">备注 <span>选填</span></label>
+    <textarea id="note" maxlength="500" rows="2" placeholder="为什么想留着这个网页？"></textarea>
+    <button id="save" disabled>收藏到待整理</button>
+  </form>
+  <p id="status" role="status"></p>
+  <details>
+    <summary>高级设置 · 收藏令牌（可选）</summary>
+    <form id="settings">
+      <label for="token">扩展专用令牌</label>
+      <input id="token" required type="password" autocomplete="off" spellcheck="false">
+      <p>默认用门户登录状态。若单独设置令牌，退出门户后此设备仍可写入收藏，直到移除令牌。请勿填写登录密码。</p>
+      <div class="actions">
+        <button>保存设置</button>
+        <button id="clear" type="button" hidden>移除令牌</button>
+      </div>
+    </form>
+  </details>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "myportal-checks",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node mcp/tests/portal.mjs",
+    "test:browser": "node tests/avatar.cjs && node tests/install.cjs && node tests/home.cjs"
+  },
+  "dependencies": { "zod": "3.25.76" },
+  "devDependencies": { "playwright": "^1.58.0" }
+}

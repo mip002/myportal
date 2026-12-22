@@ -1,0 +1,53 @@
+server:
+  address: tcp://0.0.0.0:9091/auth
+log:
+  level: warn
+theme: light
+authentication_backend:
+  refresh_interval: always
+  password_reset:
+    disable: true
+  password_change:
+    disable: true
+  file:
+    path: /identities/users.yml
+    watch: true
+    password:
+      algorithm: argon2
+      argon2:
+        variant: argon2id
+        iterations: 3
+        parallelism: 4
+        memory: 65536
+access_control:
+  default_policy: deny
+  rules:
+    - domain: __HOST__
+      subject:
+        - 'user:admin'
+        - 'group:friends'
+      policy: one_factor
+session:
+  name: myportal_session
+  secret: '__SESSION__'
+  same_site: lax
+  inactivity: 8h
+  expiration: 24h
+  remember_me: 30d
+  cookies:
+    - domain: __HOST__
+      authelia_url: https://__HOST__/auth
+      default_redirection_url: https://__HOST__/
+regulation:
+  max_retries: 5
+  find_time: 5m
+  ban_time: 15m
+storage:
+  encryption_key: '__ENCRYPTION__'
+  local:
+    path: /config/db.sqlite3
+notifier:
+  filesystem:
+    filename: /config/notifications.txt
+ntp:
+  disable_startup_check: true

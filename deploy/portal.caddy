@@ -1,0 +1,90 @@
+{$PORTAL_HOST} {
+	route {
+		header {
+			>Cache-Control "private, no-store"
+			X-Robots-Tag "noindex, nofollow, noarchive"
+			X-Content-Type-Options nosniff
+			Referrer-Policy no-referrer
+			Strict-Transport-Security "max-age=15552000"
+		}
+		request_header -Remote-*
+		request_header -Remote_*
+		request_header -X-Forwarded-*
+		request_header -X-Original-*
+		request_header -X-Auth-*
+		request_header -Proxy-Authorization
+		encode zstd gzip
+
+		handle /portal-api/v1/events {
+			reverse_proxy events:8080 {
+				header_up -Cookie
+				header_up -Remote-User
+			}
+		}
+		@program {
+			path /portal-api/v1/*
+			header Authorization *
+		}
+		handle @program {
+			reverse_proxy maintenance:8080 {
+				header_up -Cookie
+				header_up -Remote-User
+			}
+		}
+		@accessProgram {
+			path /access-api/v1/*
+			header Authorization *
+		}
+		handle @accessProgram {
+			reverse_proxy access:8080 {
+				header_up -Cookie
+				header_up -Remote-User
+			}
+		}
+		request_header -Authorization
+		redir /auth /auth/ 302
+		redir /logout /auth/logout 302
+		@firstfactor {
+			method POST
+			path /auth/api/firstfactor
+		}
+		handle @firstfactor {
+			reverse_proxy access:8080
+		}
+		handle /auth/* {
+			reverse_proxy auth:9091
+		}
+		forward_auth auth:9091 {
+			uri /auth/api/authz/forward-auth
+			copy_headers Remote-User
+		}
+		request_header -Cookie
+		redir /shared /shared/ 302
+		redir /people /people/ 302
+		@accounts path /shared/* /people/* /access-api/v1/*
+		handle @accounts {
+			reverse_proxy access:8080
+		}
+		redir /apps/example /apps/example/ 302
+		handle_path /apps/example/* {
+			forward_auth access:8080 {
+				uri /check/example
+			}
+			respond "My Portal | Access granted." 200
+		}
+		@friend not header Remote-User admin
+		handle @friend {
+			redir / /shared/ 302
+			respond 403
+		}
+		redir /extension /extension/ 302
+		# The owner app handles compatibility redirects after the friend gate.
+		@service path / /app.js /bridge.js /start.css /editor.js /editor.css /library.js /library.css /portal-api/v1/* /icons/* /extension/* /nav /nav/ /manage /manage/ /manage/index.html
+		handle @service {
+			reverse_proxy maintenance:8080
+		}
+		handle {
+			respond 404
+		}
+	}
+}

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#303746">
+  <title>My Portal</title>
+  <link rel="stylesheet" href="start.css">
+  <link rel="stylesheet" href="library.css">
+  <link rel="stylesheet" href="editor.css">
+  <script defer src="bridge.js"></script>
+  <script defer src="editor.js"></script>
+  <script defer src="library.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div id="wall" data-theme="blush"><img id="photo" alt="" hidden></div>
+  <div id="shade"></div>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></symbol>
+    <symbol id="i-all" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M2 7a2 2 0 0 1 2-2h5l2.5 3H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"/></symbol>
+    <symbol id="i-tray" viewBox="0 0 24 24"><path d="M2 13 6 4h12l4 9v6H2Zm0 0h6l2 3h4l2-3h6"/></symbol>
+    <symbol id="i-tools" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v3M2 13h20m-11 0v2h2v-2"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4-7 4Zm4-13h6"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.3"/><path d="m9 4 1-2h4l1 2 2 1 2.4-.2 2 3.5L20 10.5v3l1.4 2.2-2 3.5L17 19l-2 1-1 2h-4l-1-2-2-1-2.4.2-2-3.5L4 13.5v-3L2.6 8.3l2-3.5L7 5Z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><path d="M5 12h.1M12 12h.1M19 12h.1" stroke-width="3.5"/></symbol>
+    <symbol id="i-add" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="i-class" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM6 11v5q6 5 12 0v-5M22 8v8"/></symbol>
+    <symbol id="i-cup" viewBox="0 0 24 24"><path d="M6 3h12v6a6 6 0 0 1-12 0ZM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 3v6m-5 0h10"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7Z"/></symbol>
+    <symbol id="i-ai" viewBox="0 0 24 24"><path d="M10 3q0 10 9 10-9 0-9 9 0-9-8-9 8 0 8-10ZM19 2v6m-3-3h6"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="15" rx="4"/><path d="m10 9 5 3.5-5 3.5z"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-host" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h1M7 17.5h1"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></symbol>
+    <symbol id="i-pad" viewBox="0 0 24 24"><path d="M7 5h10q3 0 4 6l1 5q0 6-6 0H8q-6 6-6 0l1-5q1-6 4-6ZM6 11h4m-2-2v4m7-1 .1 0m2-2 .1 0"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M6 19a5 5 0 0 1 0-10 6.5 6.5 0 0 1 12.7 1A4.5 4.5 0 0 1 18 19Z"/></symbol>
+  </svg>
+
+  <div id="gate" role="status">
+    <p id="message">正在读取门户…</p>
+    <button id="continue" hidden></button>
+  </div>
+  <div id="workspace" hidden>
+    <a class="skip" href="#query">跳到搜索框</a>
+    <button id="scrim" aria-label="收起分类" tabindex="-1" hidden></button>
+    <div class="phone">
+      <button id="toggle" aria-controls="rail" aria-expanded="false" aria-label="展开分类"><svg><use href="#i-menu"/></svg></button>
+      <span id="group-name">首页</span>
+      <button data-settings aria-label="设置"><svg><use href="#i-gear"/></svg></button>
+    </div>
+    <button data-add aria-label="添加收藏" id="add-link" title="添加收藏"><svg><use href="#i-add"/></svg></button>
+    <aside id="rail" aria-label="个人导航">
+      <button id="avatar" aria-expanded="false" aria-controls="profile" title="账号菜单">
+        <span class="portrait">M</span><span id="avatar-name">My Portal</span>
+      </button>
+      <nav id="groups" aria-label="书签分组"></nav>
+      <button data-add class="rail-btn" id="add-mobile" title="添加收藏">
+        <svg><use href="#i-add"/></svg><span>添加</span>
+      </button>
+      <button data-library class="rail-btn" title="整理书签">
+        <svg><use href="#i-bookmark"/></svg><span>整理</span>
+      </button>
+      <button data-settings class="rail-btn" title="设置">
+        <svg><use href="#i-gear"/></svg><span>设置</span>
+      </button>
+    </aside>
+    <div id="profile" class="panel popup" hidden>
+      <nav id="profile-groups" aria-label="个人分组"></nav>
+      <button data-open="/people/">好友账号</button>
+      <button data-open="/extension/">安装浏览器扩展</button>
+      <button data-open="/logout">退出登录</button>
+    </div>
+    <div id="read-only" hidden><span>离线只读</span><button data-refresh>重新连接</button></div>
+    <main>
+      <div id="finder">
+        <form id="search" role="search" autocomplete="off">
+          <button type="button" id="engine" aria-expanded="false" aria-controls="engines">
+            <span>Google</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <input id="query" role="combobox" aria-label="搜索书签、搜索网页或输入网址" placeholder="搜索或输入网址"
+            aria-expanded="false" aria-controls="suggest" aria-autocomplete="list" autocomplete="off"
+            spellcheck="false" inputmode="search" enterkeyhint="search" autocapitalize="none">
+          <button aria-label="搜索"><svg><use href="#i-search"/></svg></button>
+        </form>
+        <div id="engines" class="panel popup" hidden>
+          <button data-engine="google">Google</button>
+          <button data-engine="bing">Bing</button>
+          <button data-engine="baidu">百度</button>
+        </div>
+        <div id="suggest" role="listbox" aria-label="匹配的书签" class="panel popup" hidden></div>
+      </div>
+      <section id="shortcuts" aria-label="快捷收藏"></section>
+      <p id="empty" hidden>这个分组还没有收藏。</p>
+    </main>
+    <div id="context" class="panel popup" aria-label="书签操作" hidden>
+      <button id="pin"></button>
+      <button id="edit">编辑书签</button>
+      <button id="earlier">向前移动</button>
+      <button id="later">向后移动</button>
+      <button id="copy">复制网址</button>
+    </div>
+  </div>
+  <dialog id="settings" aria-labelledby="settings-title">
+    <div class="row"><h2 id="settings-title">设置</h2><button type="button" id="cancel" aria-label="关闭设置"><svg><use href="#i-close"/></svg></button></div>
+    <form id="preferences">
+      <fieldset id="appearance">
+        <legend>壁纸</legend>
+        <div id="presets">
+          <button type="button" data-theme="blush">晨雾</button>
+          <button type="button" data-theme="alpine">山岚</button>
+          <button type="button" data-theme="ocean">深海</button>
+          <button type="button" data-theme="dusk">晚霞</button>
+          <button type="button" data-theme="ink">墨色</button>
+          <button type="button" data-theme="custom" id="custom"><img alt="" hidden><span>上传图片</span></button>
+        </div>
+        <input type="file" accept="image/jpeg,image/png,image/webp" hidden id="upload">
+        <div id="uploaded" class="row" hidden>
+          <button type="button" id="change">更换图片</button>
+          <button type="button" id="remove">移除上传的图片</button>
+        </div>
+        <label for="blur">模糊 <output id="blur-text" for="blur"></output></label>
+        <input type="range" min="0" max="40" id="blur">
+        <label for="tint">遮罩 <output id="tint-text" for="tint"></output></label>
+        <input type="range" min="0" max="80" id="tint">
+        <button type="submit" class="primary" id="apply">保存外观</button>
+      </fieldset>
+    </form>
+    <section>
+      <h3>同步与离线</h3>
+      <p id="sync-status"></p>
+      <p id="cache-state"></p>
+      <div class="row"><button data-refresh>立即同步</button><button id="cache"></button></div>
+    </section>
+    <section>
+      <h3>快捷收藏</h3>
+      <p>右键点击书签，或点图标右上角的菜单，将它置顶到首页。拖动首页图标可以排序。没有置顶时，首页显示全部收藏。</p>
+      <div class="row"><button data-library>整理书签</button><button data-open="/people/">好友账号</button><button data-open="/logout">退出登录</button></div>
+    </section>
+    <p role="alert" id="settings-error"></p>
+  </dialog>
+  <dialog id="library" aria-labelledby="library-title">
+    <header>
+      <div class="row">
+        <h2 id="library-title">整理书签</h2>
+        <button id="library-refresh" aria-label="刷新列表" title="刷新列表"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6M20 5v6h-6"/></svg></button>
+        <button id="library-close" aria-label="关闭整理书签"><svg><use href="#i-close"/></svg></button>
+      </div>
+      <nav aria-label="整理方式">
+        <button data-pane="links">书签</button>
+        <button data-pane="folders">分类</button>
+        <button data-pane="log">修改记录</button>
+      </nav>
+      <div id="library-filters">
+        <div class="lib-find">
+          <svg><use href="#i-search"/></svg>
+          <input id="library-search" type="search" placeholder="搜索标题、网址或备注" aria-label="搜索书签" autocomplete="off">
+        </div>
+        <div class="lib-controls">
+          <select id="library-category" aria-label="按分类筛选"></select>
+          <select id="library-status" aria-label="按状态筛选">
+            <option value="all">所有状态</option><option value="pending">待整理</option>
+            <option value="done">已整理</option><option value="failed">抓取异常</option>
+          </select>
+          <button class="lib-action" id="library-add"><svg><use href="#i-add"/></svg>添加收藏</button>
+        </div>
+      </div>
+      <form id="library-create" hidden>
+        <input name="name" maxlength="40" required placeholder="新分类名称" aria-label="新分类名称" autocomplete="off">
+        <button class="lib-action">新建分类</button>
+      </form>
+      <p id="library-note" role="status"></p>
+    </header>
+    <div id="library-items"></div>
+    <dialog id="library-confirm" aria-labelledby="confirm-title">
+      <h3 id="confirm-title"></h3>
+      <p id="library-question"></p>
+      <p id="library-error" role="alert"></p>
+      <div class="row"><button id="library-cancel">取消</button><button class="lib-action" id="library-accept">确认</button></div>
+    </dialog>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

@@ -1,0 +1,11 @@
+*
+!requirements.txt
+!app.py
+!store.py
+!metadata.py
+!worker.py
+!rules.json
+!startpage.py
+!events.py
+!start/
+!install/
